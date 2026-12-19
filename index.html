@@ -1,8 +1,14 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Glodok • Saturday walk</title>
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glodok">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f9f6ec">
+<meta name=viewport content="width=device-width,initial-scale=1"><title>Glodok • Saturday walk</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f9f6ec;color:#183e36;font:15px system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:16px}header,.row,.bar{display:flex;align-items:center;gap:10px}header,.bar{justify-content:space-between}h1,h2,p{margin:0}h1{font: bold 42px Georgia;letter-spacing:-2px}small,.tag{font:bold 11px system-ui;letter-spacing:1.5px;color:#a13b28}progress{accent-color:#167257;width:108px;height:10px;display:block;margin-top:4px}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;margin-top:15px}section{min-width:0}.left{align-self:start;position:sticky;top:6px}article,.list{border-radius:21px;overflow:hidden;background:#fffefa;border:1px solid #dedbcd}.map{background:#efe9d9;overflow:hidden}svg{display:block;width:100%;max-height:60vh;user-select:none}.pin{cursor:pointer;outline:none}.pin circle{stroke:white;stroke-width:2;fill:#b6412a}.pin.done circle{fill:#11735d}.pin.sel circle,.pin:focus circle{stroke:#f5b534;stroke-width:5}.pin text{fill:white;font:bold 14px system-ui;text-anchor:middle}.pin path{pointer-events:none;stroke:#724e3d;stroke-width:1.3;fill:none}button,a{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid orange}.bar{padding:11px 14px;font-size:12px}.bar button{font-weight:700;text-decoration:underline;padding:5px}.detail{padding:16px;background:#123e35;color:white}.detail small{color:#ffcc77}.detail h2{font: bold 24px Georgia;margin:5px 0}.detail p{font-size:14px;line-height:1.5;color:#e1ede4;min-height:43px}.actions{display:flex;gap:8px;margin-top:12px}.actions>*{flex:1;border-radius:10px;text-align:center;padding:12px 4px;font-size:14px;font-weight:650;border:1px solid #8eaea3}.actions button{background:#ffce79;color:#193d32;border:0}.row{padding:4px 12px;border-top:1px solid #e9e5d9}.row.active{background:#fff0cc}.row button{flex:1;text-align:left;padding:11px 0;display:flex;gap:10px;align-items:center;font-weight:600}.row span{font-size:12px;color:#8d3c26;font-variant-numeric:tabular-nums}.row b{font-size:12px;width:20px;color:#947e62}.row label{padding:9px 5px;display:flex;cursor:pointer}input{accent-color:#14755c;width:23px;height:23px;margin:0}.checked button{color:#327163;text-decoration:line-through}.list h2{font: bold 23px Georgia;padding:15px}.group{padding:10px 14px;background:#f2eee1}.foot{font-size:13px;line-height:1.5;padding:12px 4px}.foot button{font-weight:bold;text-decoration:underline;padding:9px 12px 9px 0}#storage{font-size:12px}.zoom svg{width:680px;max-height:none}.zoom{height:55vh;overflow:auto}#jump{display:none}
 @media(max-width:760px){main{padding:10px}.grid{display:block;margin-top:10px}.left{position:static;margin-bottom:12px}h1{font-size:36px}svg{max-height:54svh}.detail{padding:13px}.bar{padding:7px 10px}.detail h2{font-size:22px}#jump{display:inline}.row button{font-size:14px}.row{gap:4px;padding:4px 8px}}
-</style>
+</style></head><body>
 <main><header><div><small>JAKARTA &nbsp; / &nbsp; SATURDAY</small><h1>Glodok walk</h1></div><div><strong id=count></strong><progress id=prog max=15 value=0></progress></div></header>
 <div class=grid><section class=left><article id=top><div class=map id=mapbox>
 <svg viewBox="0 0 420 570" aria-label="Approximate north-up Glodok map">
@@ -58,4 +64,4 @@ $('zoom').onclick=()=>{let z=$('mapbox').classList.toggle('zoom');$('zoom').text
 $('reset').onclick=()=>{if(confirm('Clear all ticks in this browser?')){done.fill(false);show(0,true)}};
 $('backup').onclick=()=>{let html=source.replace(/<html[^>]*>/,'<html lang="en" data-ticks="'+done.map(Number).join('')+'">');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='Glodok-'+Date.now()+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)};
 render()
-</script></html>
+</script></body></html>
